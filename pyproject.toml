@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mistake-bank"
+version = "0.2.0"
+description = "带 SM-2 复习调度的 SQLite 错题库 + MCP 服务"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+# 只在想用官方 MCP SDK（FastMCP 后端）时需要；不装也能跑内置 stdio 后端
+mcp = ["mcp>=1.2"]
+
+[project.scripts]
+mistake-bank = "mistake_bank.cli:main"
+mistake-bank-mcp = "mistake_bank.mcp_server:main"
+
+[tool.setuptools]
+packages = ["mistake_bank"]
